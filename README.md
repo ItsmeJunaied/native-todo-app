@@ -1,50 +1,180 @@
-# Welcome to your Expo app 👋
+# SnapTask - Quick Capture App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+SnapTask is a React Native app that allows users to quickly capture reminders, notes, and expenses using text or voice input. The app automatically categorizes your input and provides a clean interface for managing your data.
 
-## Get started
+## Features
 
-1. Install dependencies
+### 🎯 Core Functionality
+- **Quick Capture**: Type or speak to quickly capture any information
+- **Smart Categorization**: Automatically detects whether input is an expense, task, or note
+- **Voice Recording**: Record voice notes and reminders
+- **Local Storage**: All data stored locally using AsyncStorage
+- **Push Notifications**: Automatic reminders for scheduled tasks
 
+### 📱 Screens
+- **Home Screen**: Quick action buttons for different entry types
+- **Form Screen**: Editable form for captured data with pre-filled fields
+- **List View**: View all saved entries with filtering options
+- **Expenses Summary**: Daily, weekly, and monthly expense tracking
+- **Quick Input**: Text input with automatic categorization
+
+### 🔧 Technical Features
+- **TypeScript**: Full type safety throughout the app
+- **Expo Router**: File-based navigation
+- **NativeWind**: Tailwind CSS for React Native styling
+- **AsyncStorage**: Local data persistence
+- **Expo Notifications**: Local push notifications
+- **Expo AV**: Voice recording and playback
+
+## Installation
+
+1. Clone the repository
+2. Install dependencies:
    ```bash
    npm install
    ```
-
-2. Start the app
-
+3. Start the development server:
    ```bash
-   npx expo start
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
+## Usage
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Adding Entries
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+1. **Quick Input**: Tap "Quick Input" and type anything. The app will automatically categorize it.
+2. **Voice Recording**: Tap "Record Voice" to record a voice note or reminder.
+3. **Manual Entry**: Use the specific buttons for reminders, expenses, or notes.
 
-## Get a fresh project
+### Examples
 
-When you're ready, run:
+- **Expense**: "I spent 200 taka on dinner yesterday" → Automatically detected as expense with amount and date
+- **Task**: "Remind me to call mom at 9 pm" → Automatically detected as task with time
+- **Note**: "Meeting notes from today" → Automatically detected as note
 
-```bash
-npm run reset-project
+### Managing Entries
+
+- **View All**: Browse all entries in the "All Entries" tab
+- **Filter**: Filter entries by category (All, Expense, Task, Note)
+- **Edit**: Tap any entry to edit its details
+- **Delete**: Swipe or tap delete to remove entries
+
+### Expense Tracking
+
+- **Summary**: View daily, weekly, and monthly expense totals
+- **Categories**: Automatic expense categorization based on keywords
+- **Currency**: Support for multiple currencies (taka, dollar, rupee)
+
+## Data Models
+
+### Expense Entry
+```typescript
+{
+  id: string;
+  category: 'Expense';
+  title: string;
+  amount: number;
+  currency: string;
+  date: Date;
+  description?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Task Entry
+```typescript
+{
+  id: string;
+  category: 'Task';
+  title: string;
+  dueDate?: Date;
+  dueTime?: string;
+  isCompleted: boolean;
+  reminderTime?: Date;
+  description?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
 
-## Learn more
+### Note Entry
+```typescript
+{
+  id: string;
+  category: 'Note';
+  title: string;
+  content: string;
+  isVoiceNote: boolean;
+  audioUri?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Categorization Logic
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+The app uses regex patterns and keyword matching to automatically categorize input:
 
-## Join the community
+- **Expense Keywords**: spent, cost, paid, bought, purchase, taka, dollar, etc.
+- **Task Keywords**: remind, call, meet, todo, task, deadline, etc.
+- **Amount Detection**: Extracts monetary values and currencies
+- **Time Detection**: Recognizes time expressions and dates
+- **Date Parsing**: Handles relative dates (today, tomorrow, yesterday)
 
-Join our community of developers creating universal apps.
+## Services
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### StorageService
+- Save, load, update, and delete entries
+- Filter entries by category and time period
+- Calculate expense totals
+
+### NotificationService
+- Schedule task reminders
+- Manage notification permissions
+- Cancel and reschedule notifications
+
+### VoiceRecordingService
+- Record voice notes
+- Play and delete recordings
+- Handle audio permissions
+
+## Development
+
+### Project Structure
+```
+app/
+├── (tabs)/
+│   ├── index.tsx          # Home screen
+│   ├── list.tsx           # All entries list
+│   └── expenses.tsx       # Expenses summary
+├── form.tsx               # Entry form
+├── quick-input.tsx        # Quick text input
+└── _layout.tsx            # Root layout
+
+components/
+├── NotificationSetup.tsx  # Notification initialization
+└── ...
+
+services/
+├── storage.ts             # Data persistence
+├── notifications.ts       # Push notifications
+└── voiceRecording.ts      # Voice recording
+
+utils/
+└── categorization.ts      # Input categorization logic
+
+types/
+└── index.ts               # TypeScript type definitions
+```
+
+### Key Dependencies
+- `@react-native-async-storage/async-storage`: Local data storage
+- `expo-notifications`: Push notifications
+- `expo-av`: Audio recording and playback
+- `expo-file-system`: File system operations
+- `nativewind`: Tailwind CSS for React Native
+
+## License
+
+This project is licensed under the MIT License.
