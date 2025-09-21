@@ -1,15 +1,19 @@
 {
   "expo": {
-    "name": "react-native-expo-nativewind-tailwind",
-    "slug": "react-native-expo-nativewind-tailwind",
+    "name": "SnapTask",
+    "slug": "snaptask",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "reactnativeexponativewindtailwind",
+    "scheme": "snaptask",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "This app needs access to microphone to record voice notes and reminders.",
+        "NSCameraUsageDescription": "This app needs access to camera to capture quick notes."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -19,9 +23,17 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.WAKE_LOCK",
+        "android.permission.VIBRATE",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ]
     },
     "web": {
+      "bundler": "metro",
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
@@ -37,6 +49,12 @@
           "dark": {
             "backgroundColor": "#000000"
           }
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow SnapTask to access your microphone to record voice notes and reminders."
         }
       ]
     ],
